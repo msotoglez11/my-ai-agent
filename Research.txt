@@ -8,6 +8,16 @@ An AI agent is a langauge model running in a loop:
 AGENCY -- The capcaity to perceive, reason and act -> comes from model training, not from external code 
 
 AGENCY 
-Every agent is a nerual network-- a Transformer, RNN, a trained function. Agency learned through training
+Every agent is a neural network-- a Transformer, RNN, a trained function. Agency learned through training.
+Building an agent is:
+1. Trainign the Model
+2. Building a Harness
 
+Harness= Tools + Knowledge + Observation + Action Interfaces + Permissions
+Tools: file I/O, shell, network, database, browser
+Knowledge: product docs, domain references, API specs, style guides
+Action: CLI commands, API calls, UI iteractions 
+Permissions: sandbox isolation, approval workflows, trust boundaries 
+
+Learn-claude-code teaches you how to build the harness and everything around it
 
