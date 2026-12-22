@@ -36,4 +36,26 @@ prior specific examples. Few shot learning involves learning on a minimal number
 the user provides as an input.
 
 1.5 Utilizing Large Datasets
+Main takeaway is that the scale and diversity of GPT-3's pretraining set allows these models 
+to perform well on very diverse tasks. 
+Good news is that many pretrained LLMs, available as open source models, can be used as 
+general-purpose tools to write, extract, and edit texts that were not part of the training 
+data. Also, LLMs can be fune-tuned on specific tasks with relatively smaller datasets. 
+
+1.6 Closer look at GPT architecture
+Next-word prediction task is a form of self-supervised learning, which is a form of 
+self-labeling. No need to collect labels, but use the structure of the data itself:
+- we can use the next word in the sentence as the label that the model is trying to 
+predict.
+
+The general GPT architecture is the decode part without the encoder. Considered an 
+autoregressive model. Autoregressive models incorporate their previous outputs as 
+inputs for future predictions. 
+Each word is chosen based on the sequence that preceeds it, which improves the coherence of 
+the resulting text. 
+
+1.7 Building a Large Language model
+
+
+Chapter 2
 
