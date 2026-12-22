@@ -59,3 +59,75 @@ the resulting text.
 
 Chapter 2
 
+During pretraining stage LLMs process one word at a time. Training LLMs with million to 
+billions of parameters using a next-word prediction task yields models with impressive 
+capabilities. 
+
+2.1 Understanding word embeddings
+Deep neural network models, cannot process raw text directly. Therefore need to represent 
+words as vectors- referred to as embeddings
+One of the earlier and most popular examples is the Word2Vec approach. Word2Vec trained 
+neural network architecture to generate word embeddings by predicting the context of 
+a word given the target word or vice versa. Main idea is that words that appear in similar 
+contexts tend to have similar meanings. The largest GPT-3 model uses as an embedding size 
+12, 288 dimensions.
+
+2.2 Tokenizing text
+2.3 Converting tokens into token IDs 
+
+
+class SimpleTokenizerv1{
+    def __init__(self,vocab):
+        self.str__to__int=vocab
+        self.int__to__str={i: s for s, i in vocab.items()}
+
+    def encode(self,text):
+        preprocessed=re.split(r'([,.?_!"()\']|--|\s)', text)    
+        preprocessed=[
+            item.strip() for item in preprocessed if item.strip()
+        ]
+        ids=[self.str__to__int[s] for s in preprocessed]
+        return ids
+    def decode(self, ids):
+        text=" ".join([self.int__to__str[i] for i in ids])
+        text=re.sub(r'\s+([,.?!"()\'])', r'\1', text)
+        return text
+
+}
+
+2.4 Adding special context tokens
+
+Need to modify the tokenizer to handle unknown words, and special context tokens that can 
+enchance a model's understanding. Such as <|unk|>, <|endoftext|>.
+
+2.5 Byte Pair encoding
+
+BPE was used to train LLMs such as GPT-2, and GPT-3. Implementing BPE can be relatively 
+complicated. So we will use an existing Python source tiktoken. This implements BPE 
+very efficiently based on source code in Rust. 
+pip install tiktoken
+tokenizer=tiktoken.get_encoding("gpt2")
+
+tokenizer.encode, tokenizer.decode
+
+2.6 Data sampling with a sliding window
+
+Next step in creating the embeddings for the LLMs is to generate the input-target pairs 
+required for training. We implement a data loader that fetches input-target pairs from 
+the training set using a sliding window approach.
+
+2.7 Creating token embeddings
+token IDs into embedding vectors.
+Initialize the embedding weights with random values- starting point of the LLMs learning 
+process. 
+Embedding layer is a lookup operation that retrieves rows for the embedding layer's 
+weight matrix via a token ID.
+
+embedding_layer(input_ids)
+
+2.8 Encoding word positions 
+Need a sense of position an order for the self attention mechanism.
+
+Token embeddings + Positional embeddings
+
+Chapter 3
