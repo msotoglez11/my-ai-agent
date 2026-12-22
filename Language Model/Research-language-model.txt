@@ -1,2 +1,39 @@
 Repo reference: LLMS-from-scratch
 
+1.1 
+LLM is a neural network designed to understand, generate, and respond to human-like text. LLMS
+utilize the transformer architecture, allows to pay selective attention to different parts
+of the input. 
+
+1.2
+Various applications of LLMS
+- Knowledge retrieval, writing fiction, code...
+
+1.3 Stages of building an LLM
+NOTE: Most LLMS are implemented using Pytorch deep learning library, which is what we will
+use.
+
+1.Pretraining- large,diverse dataset, develop a broad understanding of language, large corpus.
+No labeled data.
+
+2.Fine tuning- labeled data, instruction answer data pairs, 
+
+
+1.4 Transformer architecture
+
+Consists of an encoder and a decoder. The encoder processes the input text and encodes into 
+a series of numerical representations or vectors that carry contextual information of the input.
+The decoder takes the encoded vectors and generates the output text.
+
+A key component is self-attention, which allows models to weigh the importance of different
+words/tokens in a sequence relative to each other. Allows to develop contextual relationships 
+within the data.
+BERT is just an encoder- predicts masked or hidden words within a sentence. Text classification 
+tasks.
+
+Zero shot learning refers to the ability to generalize to completely unseen tasks without any 
+prior specific examples. Few shot learning involves learning on a minimal number of examples 
+the user provides as an input.
+
+1.5 Utilizing Large Datasets
+
