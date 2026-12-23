@@ -242,3 +242,15 @@ But, we dont want it to just repeat the same sentences all the time, because the
 the case where words just keep on repeating itself or same phrases repeat. Therefore we will
 cover two techniques, temperature_sampling and top-k sampling.
 
+Fine-tuning
+Fine tuning for classification and for an LLM to follow instructions. Instructions serve 
+inputs for the LLM, the goal for the LLM is to generate a desired response. 
+Stage 1:
+Preparing the dataset-> downloading, batching the dataset, creating the loaders
+Stage 2:
+Fine-tuning the LLM-> loading the LLM, Instruction fine-tuning the LLM, Inspecting the 
+model loss
+Stage 3:
+Evaluating the LLM-> Extracting responses, Qualitative evaluation, Scoring the responses
+
+prompt styles  are important-> format_input.
