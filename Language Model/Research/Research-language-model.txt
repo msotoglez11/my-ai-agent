@@ -192,3 +192,53 @@ GPT_CONFIG_124M{
 
 }
 
+5 Pretraining on unlabeled data
+
+Evaluating the quality of generated text
+
+5.1.1 Using GPT to generate text
+
+Comparing to previous GPT_CONFIG_124M, only change we are making is the context_length 
+to 256 tokens. This is done to reduce the computational demands of training the model. 
+Originally GPT-2 was made to handle 1024 tokens. After training process we will 
+update the context size and load pretrained weights to work with a model configured 
+for a 1024 token context-length.
+
+2 new handy functions:
+text_to_token_ids
+token_ids_to_text
+
+They will be needed to make the conversion between text and token easier. First we use 
+the tokenizer to encode input text into their token id equivalent, then passed through the model.
+We then get the input token IDs, where the model produces 4 logit vectors. Finally, we use 
+the token_ids_to_text to convert back into text representations
+
+Loss
+To improve the model, we aim to increase the softmax probability of the output, in the index 
+positions corresponding to the correct target token IDs. Therefore, we want to increase the 
+likelyhood of the correct token. 
+(BackPropagation)
+
+def training_loop(epochs:int, model):
+  criterion=torch.nn.MSELoss()
+  #using Adam optimizer
+  optimizer=torch.optim.Adam(model.parameters(), lr=0.0001)
+  losses=[]
+  for epoch in range(epochs):
+    for enc, dec, y in train_loader:#one weight update per batch
+      enc,dec,y=enc.to("cuda"), dec.to("cuda"), y.to("cuda")
+
+      optimizer.zero_grad()
+      out=model(enc, dec)
+      loss=criterion(out, y)
+      loss.backward()
+      optimizer.step()
+      losses.append(loss.item())
+
+  return losses
+
+
+But, we dont want it to just repeat the same sentences all the time, because there could be 
+the case where words just keep on repeating itself or same phrases repeat. Therefore we will
+cover two techniques, temperature_sampling and top-k sampling.
+
