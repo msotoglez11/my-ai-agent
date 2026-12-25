@@ -9,3 +9,19 @@ venv/
 
 # Agent logs
 trace.jsonl
+.venv/
+.ipynb_checkpoints/
+*.pth
+*.pt
+
+.venv/
+.ipynb_checkpoints/
+*.pth
+*.pt
+*.pdf
+
+.venv/
+.ipynb_checkpoints/
+*.pth
+*.pt
+*.pdf
